@@ -1,8 +1,19 @@
 // The frame around every page: header at the top, footer at the bottom.
 
 import type { Metadata, Viewport } from "next";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "./components/SiteHeader";
+
+// Montserrat is the font of the ICAP design system. Next.js downloads it
+// once when the site is built and serves it from this site, so visitors'
+// browsers do not contact Google.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "IFRS 18 Ready — moving from IAS 1 to IFRS 18",
@@ -18,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={montserrat.variable}>
       <body>
         <SiteHeader />
         <main>{children}</main>

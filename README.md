@@ -52,43 +52,42 @@ Two other useful commands:
 
 ## How to change the colours
 
-The site follows the **Azgard9 design system**: a teal colour family, a dark
-navy header and footer with a thin mint line, bold headings, 7px button
-corners, 9px card corners and no shadows.
+The site follows the **ICAP design system**: white pages, square corners,
+ICAP blue for the main accents, slate-grey headings, the Montserrat font and
+one very soft shadow around cards.
 
 All the colours are in **one place**: the top of `app/globals.css`.
 
 ```css
 :root {
-  --brand: #237f73;        /* Main teal: links, small headings, progress bar */
-  --brand-dark: #1e5a52;   /* Darker teal: links when hovered */
-  --brand-soft: #71c4b8;   /* Light teal: outline of the secondary button */
-  --brand-pale: #e3f3ef;   /* Very pale teal: highlighted boxes */
-  --accent: #35d9c6;       /* Mint: thin lines on dark areas only, never text on white */
-  --night: #07121b;        /* Dark navy behind the header and footer */
-  --on-night: #ffffff;     /* Text on the dark navy */
-  --surface: #ffffff;      /* Page and card background */
-  --surface-alt: #fafafa;  /* Slightly grey background behind the cards */
-  --surface-tint: #f4f6f6; /* Quiet fills: empty part of the progress bar */
-  --ink: #171717;          /* Normal body text and headings */
-  --ink-muted: #2b3a38;    /* Softer text: notes, captions, sources */
-  --hairline: #d9d9d9;     /* Thin lines around cards and boxes */
-  --button-solid: #000000;    /* Main button fill */
-  --on-button-solid: #ffffff; /* Main button text */
+  --blue: #0774b7;         /* Main blue: current page underline, progress bar, focus ring */
+  --blue-hover: #055a8f;   /* Darker blue: links and buttons when hovered */
+  --blue-link: #337ab7;    /* Blue for links inside text */
+  --green-strong: #1e7a37; /* Green: ticked boxes on the checklist */
+  --surface-0: #ffffff;    /* Page and card background (ICAP pages are white) */
+  --surface-100: #f8f8f8;  /* Light grey: highlighted boxes and the footer */
+  --ink: #323232;          /* Normal body text */
+  --slate: #3d4955;        /* Headings, header links, card titles */
+  --slate-soft: #5c6773;   /* Softer text: notes, labels, sources */
+  --gray-footer: #626262;  /* Footer text */
+  --line: #cccccc;         /* Thin dividers */
+  --control-border: #777777; /* Border of the month picker */
+  --black: #000000;        /* Outline button border and text */
+  --shadow: rgba(0, 0, 0, 0.08); /* Very soft shadow around cards */
 }
 ```
 
 Change only the colour codes (the `#` followed by six characters). For example,
-to make the header and footer dark green instead of navy, set `--night` to
-`#06352f`. Save the file; if `npm run dev` is running, the browser updates by
-itself.
+to use ICAP green instead of blue for the accents, set `--blue` to `#1e7a37`.
+Save the file; if `npm run dev` is running, the browser updates by itself.
 
-Keep text readable: dark text (`--ink`) on light backgrounds, and `--on-night`
-light enough to read on top of `--night`. Do not use `--accent` for text on
-white; it is too pale.
+Keep text readable: dark text on light backgrounds. ICAP's brighter green
+(`#2eb24c`) is too pale for white text or small text on white, so use the
+darker `--green-strong` instead.
 
-The Azgard9 font, **Surt**, is a paid font. The site uses it only if it is
-installed on the device; otherwise it uses the device's own font.
+The font, **Montserrat**, is free. It is set up in `app/layout.tsx`. Next.js
+downloads it once when the site is built and serves it from the site itself,
+so visitors' browsers do not contact Google.
 
 ## Where things are
 
