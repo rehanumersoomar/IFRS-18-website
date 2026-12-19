@@ -1,0 +1,311 @@
+/*
+  ============================================================
+  COLOUR THEME — change the whole site's colours here.
+  ============================================================
+  Every colour on the site comes from the variables below.
+  To change the theme, edit only the colour codes (e.g. #14532d).
+  You can pick colour codes at any online "colour picker".
+*/
+:root {
+  --brand: #14532d;        /* Main colour: header, buttons, headings */
+  --brand-dark: #0b3b1f;   /* Darker shade: links when hovered, borders */
+  --brand-light: #e8f3ec;  /* Very pale shade: highlighted boxes */
+  --on-brand: #ffffff;     /* Text that sits on top of the main colour */
+  --background: #ffffff;   /* Page background */
+  --surface: #ffffff;      /* Background of cards and boxes */
+  --text: #1a1a1a;         /* Normal body text */
+  --text-muted: #4a4a4a;   /* Softer text: notes, captions, sources */
+  --border: #c9d8ce;       /* Thin lines around cards and boxes */
+}
+
+/* ------------------------------------------------------------
+   Everything below uses the colour variables above.
+   You should not need to change it to change the colours.
+   ------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--brand);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-top: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.site-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-title {
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--on-brand);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.site-nav a {
+  color: var(--on-brand);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--on-brand);
+  border-bottom-color: var(--on-brand);
+}
+
+/* ---------- Main content ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* Grid of cards: one column on phones, two on wider screens */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--brand);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0.4rem 0;
+}
+
+.fact-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.highlight {
+  background: var(--brand-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin: 1.5rem 0;
+}
+
+/* Small superscript source numbers like [1] */
+.ref {
+  font-size: 0.75em;
+  vertical-align: super;
+  text-decoration: none;
+  margin-left: 0.1em;
+}
+
+/* ---------- Sources list at the bottom of each page ---------- */
+.sources {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sources h2 {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.sources li {
+  margin-bottom: 0.4rem;
+  word-break: break-word;
+}
+
+/* ---------- Your dates page ---------- */
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+select {
+  font-size: 1rem;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  min-width: 12rem;
+}
+
+/* ---------- Checklist page ---------- */
+.progress {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.progress-bar {
+  height: 12px;
+  background: var(--brand-light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.2s;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  background: var(--surface);
+}
+
+.checklist label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"] {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+}
+
+.checklist .done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.task-note {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--brand-light);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
