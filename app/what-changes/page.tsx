@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function WhatChangesPage() {
   return (
     <>
+      <p className="eyebrow">The five main changes</p>
       <h1>What changes under IFRS 18</h1>
       <p className="lead">
         The five main changes from IAS 1, each in a few plain sentences.

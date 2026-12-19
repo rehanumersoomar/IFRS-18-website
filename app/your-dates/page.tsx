@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function YourDatesPage() {
   return (
     <>
+      <p className="eyebrow">Plan your transition</p>
       <h1>Your IFRS 18 dates</h1>
       <p className="lead">
         Choose the month your financial year ends. The page shows your first

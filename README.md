@@ -52,29 +52,43 @@ Two other useful commands:
 
 ## How to change the colours
 
+The site follows the **Azgard9 design system**: a teal colour family, a dark
+navy header and footer with a thin mint line, bold headings, 7px button
+corners, 9px card corners and no shadows.
+
 All the colours are in **one place**: the top of `app/globals.css`.
 
 ```css
 :root {
-  --brand: #14532d;        /* Main colour: header, buttons, headings */
-  --brand-dark: #0b3b1f;   /* Darker shade: links when hovered, borders */
-  --brand-light: #e8f3ec;  /* Very pale shade: highlighted boxes */
-  --on-brand: #ffffff;     /* Text that sits on top of the main colour */
-  --background: #ffffff;   /* Page background */
-  --surface: #ffffff;      /* Background of cards and boxes */
-  --text: #1a1a1a;         /* Normal body text */
-  --text-muted: #4a4a4a;   /* Softer text: notes, captions, sources */
-  --border: #c9d8ce;       /* Thin lines around cards and boxes */
+  --brand: #237f73;        /* Main teal: links, small headings, progress bar */
+  --brand-dark: #1e5a52;   /* Darker teal: links when hovered */
+  --brand-soft: #71c4b8;   /* Light teal: outline of the secondary button */
+  --brand-pale: #e3f3ef;   /* Very pale teal: highlighted boxes */
+  --accent: #35d9c6;       /* Mint: thin lines on dark areas only, never text on white */
+  --night: #07121b;        /* Dark navy behind the header and footer */
+  --on-night: #ffffff;     /* Text on the dark navy */
+  --surface: #ffffff;      /* Page and card background */
+  --surface-alt: #fafafa;  /* Slightly grey background behind the cards */
+  --surface-tint: #f4f6f6; /* Quiet fills: empty part of the progress bar */
+  --ink: #171717;          /* Normal body text and headings */
+  --ink-muted: #2b3a38;    /* Softer text: notes, captions, sources */
+  --hairline: #d9d9d9;     /* Thin lines around cards and boxes */
+  --button-solid: #000000;    /* Main button fill */
+  --on-button-solid: #ffffff; /* Main button text */
 }
 ```
 
 Change only the colour codes (the `#` followed by six characters). For example,
-for a dark blue theme set `--brand` to `#1e3a8a`, `--brand-dark` to `#172554`
-and `--brand-light` to `#e8eefc`. Save the file; if `npm run dev` is running,
-the browser updates by itself.
+to make the header and footer dark green instead of navy, set `--night` to
+`#06352f`. Save the file; if `npm run dev` is running, the browser updates by
+itself.
 
-Keep text readable: dark text on light backgrounds, and `--on-brand` light
-enough to read on top of `--brand`.
+Keep text readable: dark text (`--ink`) on light backgrounds, and `--on-night`
+light enough to read on top of `--night`. Do not use `--accent` for text on
+white; it is too pale.
+
+The Azgard9 font, **Surt**, is a paid font. The site uses it only if it is
+installed on the device; otherwise it uses the device's own font.
 
 ## Where things are
 

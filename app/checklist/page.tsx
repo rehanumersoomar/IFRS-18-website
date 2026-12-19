@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function ChecklistPage() {
   return (
     <>
+      <p className="eyebrow">Track your progress</p>
       <h1>IFRS 18 transition checklist</h1>
       <p className="lead">
         Eight tasks to work through before your first IFRS 18 financial

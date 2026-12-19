@@ -7,6 +7,7 @@ import SourceList from "./components/SourceList";
 export default function HomePage() {
   return (
     <>
+      <p className="eyebrow">IAS 1 → IFRS 18</p>
       <h1>Getting ready for IFRS 18</h1>
       <p className="lead">
         IFRS 18 <em>Presentation and Disclosure in Financial Statements</em> is
