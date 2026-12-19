@@ -2,40 +2,41 @@
   ============================================================
   COLOUR THEME — change the whole site's colours here.
   ============================================================
-  These colours follow the ICAP design system.
+  These colours follow the Azgard9 design system (light theme).
   Every colour on the site comes from the variables below.
-  To change the theme, edit only the colour codes (e.g. #0774b7).
+  To change the theme, edit only the colour codes (e.g. #237f73).
   You can pick colour codes at any online "colour picker".
 */
 :root {
-  /* ICAP blue and green */
-  --blue: #0774b7;         /* Main blue: current page underline, progress bar, focus ring */
-  --blue-hover: #055a8f;   /* Darker blue: links and buttons when hovered */
-  --blue-link: #337ab7;    /* Blue for links inside text */
-  --green-strong: #1e7a37; /* Green: ticked boxes on the checklist */
+  /* Teal brand family */
+  --brand: #237f73;        /* Main teal: links, small headings, progress bar */
+  --brand-dark: #1e5a52;   /* Darker teal: links when hovered */
+  --brand-soft: #71c4b8;   /* Light teal: outline of the secondary button */
+  --brand-pale: #e3f3ef;   /* Very pale teal: highlighted boxes */
+  --accent: #35d9c6;       /* Mint: thin lines on dark areas only, never text on white */
 
-  /* Page and panels */
-  --surface-0: #ffffff;    /* Page and card background (ICAP pages are white) */
-  --surface-100: #f8f8f8;  /* Light grey: highlighted boxes and the footer */
+  /* Dark areas (header and footer) */
+  --night: #07121b;        /* Dark navy behind the header and footer */
+  --on-night: #ffffff;     /* Text on the dark navy */
 
-  /* Text */
-  --ink: #323232;          /* Normal body text */
-  --slate: #3d4955;        /* Headings, header links, card titles */
-  --slate-soft: #5c6773;   /* Softer text: notes, labels, sources */
-  --gray-footer: #626262;  /* Footer text */
+  /* Page, cards and text */
+  --surface: #ffffff;      /* Page and card background */
+  --surface-alt: #fafafa;  /* Slightly grey background behind the cards */
+  --surface-tint: #f4f6f6; /* Quiet fills: empty part of the progress bar */
+  --ink: #171717;          /* Normal body text and headings */
+  --ink-muted: #2b3a38;    /* Softer text: notes, captions, sources */
+  --hairline: #d9d9d9;     /* Thin lines around cards and boxes */
 
-  /* Lines and shadow */
-  --line: #cccccc;         /* Thin dividers */
-  --control-border: #777777; /* Border of the month picker (darker, so it is easy to see) */
-  --black: #000000;        /* Outline button border and text */
-  --shadow: rgba(0, 0, 0, 0.08); /* Very soft shadow around cards */
+  /* Main button */
+  --button-solid: #000000;    /* Main button fill */
+  --on-button-solid: #ffffff; /* Main button text */
 }
 
 /* ------------------------------------------------------------
    Everything below uses the colour variables above.
    You should not need to change it to change the colours.
-   Shapes and sizes also follow the ICAP design system:
-   square corners, Montserrat font, one soft shadow on cards.
+   Shapes and sizes also follow the Azgard9 design system:
+   bold headings, 7px button corners, 9px card corners, no shadows.
    ------------------------------------------------------------ */
 
 * {
@@ -49,135 +50,130 @@ body {
 }
 
 body {
-  background: var(--surface-0);
+  background: var(--surface-alt);
   color: var(--ink);
-  /* --font-sans is Montserrat, set up in app/layout.tsx */
-  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI",
+  /* "Surt" is the Azgard9 font. It is a paid font, so the site uses it
+     only if it is installed; otherwise it uses the device's own font. */
+  font-family: "Surt", system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
     sans-serif;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
 a {
-  color: var(--blue-link);
+  color: var(--brand);
 }
 
 a:hover {
-  color: var(--blue-hover);
-}
-
-/* A clear blue outline when moving around with the keyboard */
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
+  color: var(--brand-dark);
 }
 
 h1,
 h2,
 h3 {
-  color: var(--slate);
-  line-height: 1.2;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-/* Big page title: about 39px on wide screens, smaller on phones */
+/* Big page title: 40px on wide screens, smaller on phones */
 h1 {
-  font-size: clamp(1.75rem, 6vw, 2.4rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.5rem);
   margin: 0 0 1rem;
 }
 
 h2 {
   font-size: 1.5rem;
-  font-weight: 700;
 }
 
-/* Small label above a page title, e.g. "IAS 1 → IFRS 18" */
+/* Small teal label above a page title, e.g. "IAS 1 → IFRS 18" */
 .eyebrow {
-  color: var(--blue);
-  font-size: 0.875rem;
+  color: var(--brand);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin: 0 0 0.5rem;
 }
 
 /* ---------- Header ---------- */
 .site-header {
-  background: var(--surface-0);
-  border-bottom: 1px solid var(--line);
+  background: var(--night);
+  color: var(--on-night);
+  border-bottom: 3px solid var(--accent);
 }
 
 .site-header-inner {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 2rem;
+  gap: 0.5rem 1.5rem;
 }
 
 .site-title {
-  color: var(--slate);
+  color: var(--on-night);
   font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
 .site-title:hover {
-  color: var(--slate);
+  color: var(--on-night);
 }
 
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  gap: 0.25rem 1.25rem;
 }
 
 .site-nav a {
-  color: var(--slate);
+  color: var(--on-night);
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  padding: 0.75rem 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  color: var(--slate);
-  border-bottom-color: var(--blue);
+  color: var(--on-night);
+  border-bottom-color: var(--accent);
 }
 
 /* ---------- Main content ---------- */
 main {
   flex: 1;
   width: 100%;
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 3.75rem;
+  padding: 3rem 1rem;
 }
 
 .lead {
   font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--slate-soft);
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
 /* Grid of cards: one column on phones, two on wider screens */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  margin: 1.5rem 0 2rem;
+  gap: 1rem;
+  margin: 1.5rem 0;
 }
 
 @media (min-width: 640px) {
@@ -186,27 +182,24 @@ main {
   }
 }
 
-/* Cards are square with one soft shadow, as on icap.org.pk */
 .card {
-  background: var(--surface-0);
-  box-shadow: 0 0 18.5px 0 var(--shadow);
-  border-top: 3px solid var(--blue);
-  padding: 1.6rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  padding: 1.25rem;
 }
 
 .card h2,
 .card h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.15rem;
 }
 
 /* The small label at the top of each key-fact card */
 .card h3 {
-  color: var(--slate-soft);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+  color: var(--brand);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -215,16 +208,18 @@ main {
 }
 
 .fact-value {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--slate);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .highlight {
-  background: var(--surface-100);
-  border-left: 4px solid var(--blue);
-  padding: 1.5rem;
+  background: var(--brand-pale);
+  border: 1px solid var(--brand-soft);
+  border-radius: 9px;
+  padding: 1.25rem;
   margin: 1.5rem 0;
 }
 
@@ -240,16 +235,16 @@ main {
 .sources {
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
   font-size: 0.875rem;
-  color: var(--slate-soft);
+  color: var(--ink-muted);
 }
 
 .sources h2 {
-  font-size: 0.875rem;
-  letter-spacing: 1px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--slate-soft);
+  color: var(--ink-muted);
 }
 
 .sources li {
@@ -260,42 +255,46 @@ main {
 /* ---------- Your dates page ---------- */
 .field-label {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--slate);
+  font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 select {
   font-family: inherit;
   font-size: 1rem;
-  min-height: 44px;
   padding: 0.6rem 0.75rem;
-  border: 1px solid var(--control-border);
-  border-radius: 3px;
-  background: var(--surface-0);
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  background: var(--surface);
   color: var(--ink);
   min-width: 12rem;
+}
+
+select:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
 }
 
 /* ---------- Checklist page ---------- */
 .progress {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--slate);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .progress-bar {
   height: 10px;
-  background: var(--surface-100);
-  border: 1px solid var(--line);
+  background: var(--surface-tint);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
   overflow: hidden;
   margin: 0.5rem 0 1.5rem;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: var(--blue);
+  background: var(--brand);
   transition: width 0.2s;
 }
 
@@ -306,9 +305,10 @@ select {
 }
 
 .checklist li {
-  border: 1px solid var(--line);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
   margin-bottom: 0.75rem;
-  background: var(--surface-0);
+  background: var(--surface);
 }
 
 .checklist label {
@@ -322,61 +322,57 @@ select {
 .checklist input[type="checkbox"] {
   width: 1.3rem;
   height: 1.3rem;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   flex-shrink: 0;
-  accent-color: var(--green-strong);
+  accent-color: var(--brand);
 }
 
 .checklist .done {
-  color: var(--slate-soft);
+  color: var(--ink-muted);
   text-decoration: line-through;
 }
 
 .task-note {
   display: block;
   font-size: 0.875rem;
-  color: var(--slate-soft);
+  color: var(--ink-muted);
 }
 
-/* Outline button: white with a 2px black border, square corners */
+/* Secondary button: white with a light teal outline */
 .button {
   font-family: inherit;
   font-size: 0.9375rem;
-  font-weight: 500;
-  min-height: 44px;
-  padding: 0.55rem 1.25rem;
-  border: 2px solid var(--black);
-  border-radius: 0;
-  background: var(--surface-0);
-  color: var(--black);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: 1px solid var(--brand-soft);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
   cursor: pointer;
 }
 
 .button:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--surface-0);
+  background: var(--button-solid);
+  border-color: var(--button-solid);
+  color: var(--on-button-solid);
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--surface-100);
-  border-top: 1px solid var(--line);
-  color: var(--gray-footer);
+  background: var(--night);
+  color: var(--on-night);
+  border-top: 3px solid var(--accent);
   font-size: 0.875rem;
-  line-height: 1.65;
 }
 
 .site-footer-inner {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
 }
 
 .site-footer p {
   margin: 0.25rem 0;
-}
-
-.site-footer strong {
-  color: var(--slate);
 }
